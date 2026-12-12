@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="surface_bg">#FF11151E</color>
+    <color name="card_bg">#FF1A202C</color>
+    <color name="card_stroke">#FF2A3346</color>
+    <color name="divider_subtle">#FF273042</color>
+    <color name="text_primary">#FFEDF1F7</color>
+    <color name="subtle_text">#FF9CA7BA</color>
+    <color name="primary_container">#FF1D355B</color>
+    <color name="on_primary_container">#FFD7E5FF</color>
+    <color name="synced_bg">#FF163824</color>
+    <color name="synced_text">#FF7CE0A0</color>
+    <color name="pending_bg">#FF3D2A0D</color>
+    <color name="pending_text">#FFFFCA7A</color>
+</resources>
