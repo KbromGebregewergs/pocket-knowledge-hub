@@ -15,6 +15,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -51,6 +52,9 @@ public class MainActivity extends AppCompatActivity {
     private RecyclerView rvEntries;
     private ProgressBar progressLoading;
     private TextView tvStateMessage;
+    private TextView tvStatTotalValue;
+    private TextView tvStatPinnedValue;
+    private TextView tvStatPendingValue;
     private AutoCompleteTextView actCategoryFilter;
 
     private final ExecutorService uiBackgroundExecutor = Executors.newSingleThreadExecutor();
@@ -111,6 +115,9 @@ public class MainActivity extends AppCompatActivity {
         rvEntries = findViewById(R.id.rvEntries);
         progressLoading = findViewById(R.id.progressLoading);
         tvStateMessage = findViewById(R.id.tvStateMessage);
+        tvStatTotalValue = findViewById(R.id.tvStatTotalValue);
+        tvStatPinnedValue = findViewById(R.id.tvStatPinnedValue);
+        tvStatPendingValue = findViewById(R.id.tvStatPendingValue);
         actCategoryFilter = findViewById(R.id.actCategoryFilter);
         TextInputEditText etSearch = findViewById(R.id.etSearch);
         ExtendedFloatingActionButton fabAdd = findViewById(R.id.fabAdd);
@@ -240,6 +247,23 @@ public class MainActivity extends AppCompatActivity {
                 tvStateMessage.setVisibility(View.VISIBLE);
                 rvEntries.setVisibility(View.GONE);
             }
+        });
+
+        viewModel.getAllEntries().observe(this, allList -> {
+            int total = allList != null ? allList.size() : 0;
+            int pinned = 0;
+            int pending = 0;
+            if (allList != null) {
+                for (KnowledgeEntry item : allList) {
+                    if (item.isPinned) pinned++;
+                    if (!item.isSynced) pending++;
+                }
+            }
+            tvStatTotalValue.setText(String.valueOf(total));
+            tvStatPinnedValue.setText(String.valueOf(pinned));
+            tvStatPendingValue.setText(String.valueOf(pending));
+            tvStatPendingValue.setTextColor(ContextCompat.getColor(
+                    this, pending > 0 ? R.color.pending_text : R.color.synced_text));
         });
 
         viewModel.getEntries().observe(this, list -> {

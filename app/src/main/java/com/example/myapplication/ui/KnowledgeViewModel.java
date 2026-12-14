@@ -55,6 +55,10 @@ public class KnowledgeViewModel extends AndroidViewModel {
         return entries;
     }
 
+    public LiveData<List<KnowledgeEntry>> getAllEntries() {
+        return dao.getFilteredEntries("", "");
+    }
+
     public LiveData<List<String>> getAllCategories() {
         return dao.getAllCategories();
     }

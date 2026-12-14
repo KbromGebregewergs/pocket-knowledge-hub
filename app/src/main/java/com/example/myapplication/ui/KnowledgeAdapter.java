@@ -18,6 +18,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.example.myapplication.R;
 import com.example.myapplication.data.KnowledgeEntry;
+import com.example.myapplication.util.FileStorageHelper;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -80,6 +81,7 @@ public class KnowledgeAdapter extends ListAdapter<KnowledgeEntry, KnowledgeAdapt
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         private final MaterialCardView cardEntry;
+        private final View viewAccentBar;
         private final TextView tvTitle;
         private final TextView tvSyncBadge;
         private final TextView tvCategory;
@@ -94,6 +96,7 @@ public class KnowledgeAdapter extends ListAdapter<KnowledgeEntry, KnowledgeAdapt
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             cardEntry = itemView.findViewById(R.id.cardEntry);
+            viewAccentBar = itemView.findViewById(R.id.viewAccentBar);
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvSyncBadge = itemView.findViewById(R.id.tvSyncBadge);
             tvCategory = itemView.findViewById(R.id.tvCategory);
@@ -131,7 +134,9 @@ public class KnowledgeAdapter extends ListAdapter<KnowledgeEntry, KnowledgeAdapt
 
             if (entry.attachmentPath != null && !entry.attachmentPath.isEmpty()) {
                 tvAttachmentBadge.setVisibility(View.VISIBLE);
-                tvAttachmentBadge.setText(R.string.has_attachment);
+                tvAttachmentBadge.setText(ctx.getString(
+                        R.string.attachment_format,
+                        FileStorageHelper.getDisplayName(entry.attachmentPath)));
             } else {
                 tvAttachmentBadge.setVisibility(View.GONE);
             }
@@ -140,6 +145,10 @@ public class KnowledgeAdapter extends ListAdapter<KnowledgeEntry, KnowledgeAdapt
             String updated = ctx.getString(R.string.updated_at_format, dateFormat.format(new Date(entry.updatedAt)));
             tvMeta.setText(reviews + " • " + updated);
 
+            int accentColor = ContextCompat.getColor(ctx, entry.isPinned
+                    ? R.color.pinned_accent
+                    : (entry.isSynced ? R.color.synced_text : R.color.pending_text));
+            viewAccentBar.setBackgroundColor(accentColor);
             cardEntry.setStrokeColor(ContextCompat.getColor(ctx,
                     entry.isPinned ? R.color.pinned_accent : R.color.card_stroke));
             int pinColor = ContextCompat.getColor(ctx, entry.isPinned ? R.color.pinned_accent : R.color.subtle_text);

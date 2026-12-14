@@ -21,13 +21,133 @@
         app:title="@string/app_name"
         app:titleTextColor="@color/text_primary" />
 
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardStats"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_md"
+        android:layout_marginTop="@dimen/spacing_xs"
+        app:cardBackgroundColor="@color/card_bg"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:strokeColor="@color/card_stroke"
+        app:strokeWidth="1dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="10dp">
+
+            <TextView
+                android:id="@+id/tvStatTotalValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="@color/primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/dividerStat1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvStatTotalLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/stat_total_label"
+                android:textColor="@color/subtle_text"
+                android:textSize="@dimen/text_caption"
+                app:layout_constraintEnd_toEndOf="@id/tvStatTotalValue"
+                app:layout_constraintStart_toStartOf="@id/tvStatTotalValue"
+                app:layout_constraintTop_toBottomOf="@id/tvStatTotalValue" />
+
+            <View
+                android:id="@+id/dividerStat1"
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_marginVertical="@dimen/spacing_xs"
+                android:background="@color/divider_subtle"
+                app:layout_constraintBottom_toBottomOf="@id/tvStatTotalLabel"
+                app:layout_constraintEnd_toStartOf="@id/tvStatPinnedValue"
+                app:layout_constraintStart_toEndOf="@id/tvStatTotalValue"
+                app:layout_constraintTop_toTopOf="@id/tvStatTotalValue" />
+
+            <TextView
+                android:id="@+id/tvStatPinnedValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="@color/pinned_accent"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/dividerStat2"
+                app:layout_constraintStart_toEndOf="@id/dividerStat1"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvStatPinnedLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/stat_pinned_label"
+                android:textColor="@color/subtle_text"
+                android:textSize="@dimen/text_caption"
+                app:layout_constraintEnd_toEndOf="@id/tvStatPinnedValue"
+                app:layout_constraintStart_toStartOf="@id/tvStatPinnedValue"
+                app:layout_constraintTop_toBottomOf="@id/tvStatPinnedValue" />
+
+            <View
+                android:id="@+id/dividerStat2"
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_marginVertical="@dimen/spacing_xs"
+                android:background="@color/divider_subtle"
+                app:layout_constraintBottom_toBottomOf="@id/tvStatPinnedLabel"
+                app:layout_constraintEnd_toStartOf="@id/tvStatPendingValue"
+                app:layout_constraintStart_toEndOf="@id/tvStatPinnedValue"
+                app:layout_constraintTop_toTopOf="@id/tvStatPinnedValue" />
+
+            <TextView
+                android:id="@+id/tvStatPendingValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="@color/synced_text"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/dividerStat2"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvStatPendingLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/stat_pending_label"
+                android:textColor="@color/subtle_text"
+                android:textSize="@dimen/text_caption"
+                app:layout_constraintEnd_toEndOf="@id/tvStatPendingValue"
+                app:layout_constraintStart_toStartOf="@id/tvStatPendingValue"
+                app:layout_constraintTop_toBottomOf="@id/tvStatPendingValue" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilSearch"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/spacing_md"
-        android:layout_marginTop="@dimen/spacing_xs"
+        android:layout_marginTop="@dimen/spacing_sm"
         android:hint="@string/search_hint"
         app:boxBackgroundColor="@color/card_bg"
         app:boxCornerRadiusBottomEnd="12dp"
@@ -37,7 +157,7 @@
         app:endIconMode="clear_text"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintTop_toBottomOf="@id/cardStats"
         app:startIconDrawable="@drawable/ic_search">
 
         <com.google.android.material.textfield.TextInputEditText

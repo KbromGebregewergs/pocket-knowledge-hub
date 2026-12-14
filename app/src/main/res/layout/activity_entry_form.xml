@@ -34,11 +34,24 @@
             android:layout_height="wrap_content"
             android:padding="@dimen/spacing_md">
 
+            <TextView
+                android:id="@+id/tvSectionDetails"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/section_details_header"
+                android:textColor="@color/primary"
+                android:textSize="@dimen/text_caption"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilTitle"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
                 android:hint="@string/hint_title"
                 app:boxBackgroundColor="@color/card_bg"
                 app:boxCornerRadiusBottomEnd="12dp"
@@ -47,7 +60,7 @@
                 app:boxCornerRadiusTopStart="12dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintTop_toBottomOf="@id/tvSectionDetails">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etTitle"
@@ -184,17 +197,30 @@
                     android:layout_height="wrap_content"
                     android:padding="@dimen/spacing_md">
 
+                    <TextView
+                        android:id="@+id/tvSectionOptions"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_options_header"
+                        android:textColor="@color/primary"
+                        android:textSize="@dimen/text_caption"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchPinned"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
                         android:minHeight="@dimen/touch_target_min"
                         android:text="@string/pin_entry"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_body"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toBottomOf="@id/tvSectionOptions" />
 
                     <TextView
                         android:id="@+id/tvEntryMeta"

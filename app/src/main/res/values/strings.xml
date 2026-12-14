@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Pocket Knowledge Hub</string>
-    <string name="toolbar_subtitle">Offline-first field notes</string>
+    <string name="toolbar_subtitle">Offline Field Tracker</string>
     <string name="search_hint">Search title, tags, summary, or notes</string>
     <string name="filter_all_categories">All Categories</string>
     <string name="add_entry">Add Entry</string>
@@ -51,4 +51,9 @@
     <string name="export_error">Export failed</string>
     <string name="import_error">Import failed: invalid or unreadable file</string>
     <string name="nothing_to_export">No entries to export</string>
+    <string name="stat_total_label">Total</string>
+    <string name="stat_pinned_label">Pinned</string>
+    <string name="stat_pending_label">Pending</string>
+    <string name="section_details_header">Knowledge Details</string>
+    <string name="section_options_header">Options &amp; Attachment</string>
 </resources>
